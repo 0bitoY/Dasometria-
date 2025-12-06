@@ -1,0 +1,147 @@
+/* Estilos globales para el cuerpo del documento */
+body {
+  font-family: Arial, sans-serif;              /* Fuente base para todo el sitio */
+  background: #f3f6f1;                         /* Color de fondo verde grisáceo muy suave */
+  color: #163326;                              /* Color principal del texto en verde oscuro */
+  margin: 0;                                   /* Elimina márgenes por defecto del navegador */
+  padding: 0;                                  /* Elimina relleno por defecto del navegador */
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 750px;                            /* Limita el ancho máximo del contenido */
+  margin: 32px auto;                           /* Centra el contenedor y agrega margen vertical */
+  background: #ffffff;                         /* Fondo blanco para resaltar sobre el body */
+  border-radius: 14px;                         /* Bordes redondeados del contenedor */
+  box-shadow: 0 4px 26px rgba(24, 61, 32, 0.09); /* Sombra suave para efecto de tarjeta elevada */
+  padding: 30px 24px 26px 24px;                /* Relleno interno alrededor del contenido */
+  border: 1px solid #d5dfd2;                   /* Borde tenue verdoso alrededor del contenedor */
+}
+
+/* Título principal */
+h1 {
+  font-size: 2.1rem;                           /* Tamaño grande para el título principal */
+  font-weight: 700;                            /* Negrita fuerte para dar presencia */
+  color: #265c3a;                              /* Verde “bosque” medio para el título */
+  margin-bottom: 10px;                         /* Espacio inferior para separar del siguiente bloque */
+  margin-top: 0;                               /* Elimina margen superior por defecto */
+}
+
+/* Subtítulo/enunciados */
+.subtitle {
+  color: #6c8471;                              /* Verde/gris suave para subtítulos o descripciones */
+  margin-bottom: 18px;                         /* Espacio inferior respecto al siguiente elemento */
+  font-size: 1.02rem;                          /* Tamaño de letra ligeramente mayor al estándar */
+}
+
+/* Tarjetas visuales para agrupar bloques/formularios */
+.card {
+  background: #f7faf6;                         /* Fondo verde muy pálido dentro de cada tarjeta */
+  border-radius: 10px;                         /* Bordes redondeados de las tarjetas */
+  border: 1px solid #c7d5c6;                   /* Borde gris‑verdoso suave */
+  margin-bottom: 18px;                         /* Separación vertical entre tarjetas */
+  padding: 20px 15px;                          /* Espacio interno para que el contenido “respire” */
+}
+
+/* Agrupa cada campo del formulario */
+.form-group {
+  margin-bottom: 16px;                         /* Espacio entre grupos de campos del formulario */
+}
+
+/* Etiquetas de campos */
+label {
+  display: block;                              /* Cada etiqueta ocupa una línea completa */
+  margin-bottom: 7px;                          /* Espacio entre la etiqueta y el input asociado */
+  font-weight: 500;                            /* Seminegrita para hacerlas legibles pero suaves */
+  color: #2c5336;                              /* Verde medio oscuro para las etiquetas */
+  font-size: 0.98rem;                          /* Tamaño de texto ligeramente menor al estándar */
+}
+
+/* Inputs de texto y número */
+input[type="text"],
+input[type="number"] {
+  width: 100%;                                 /* Ocupan el ancho disponible del contenedor padre */
+  max-width: 190px;                            /* Pero no se extienden más de 190px */
+  padding: 9px;                                /* Relleno interno dentro del campo */
+  border: 1px solid #a8b8a8;                   /* Borde gris‑verdoso neutro */
+  border-radius: 6px;                          /* Bordes suavemente redondeados */
+  font-size: 1rem;                             /* Tamaño cómodo de texto para escribir */
+  background: #f4f7f3;                         /* Fondo claro que combina con el tema forestal */
+  color: #163326;                              /* Color del texto dentro del input */
+  margin-bottom: 6px;                          /* Separación con el siguiente elemento */
+  transition: border-color 0.2s, box-shadow 0.2s; /* Transiciones suaves al enfocar el campo */
+  box-sizing: border-box;                      /* Incluye padding y borde dentro del ancho definido */
+}
+
+/* Estado de foco */
+input:focus {
+  border-color: #3d7b4a;                       /* Cambia el borde a un verde más intenso al enfocar */
+  outline: none;                               /* Elimina el contorno azul por defecto del navegador */
+  box-shadow: 0 0 0 2px rgba(61, 123, 74, 0.15); /* Añade halo suave verde alrededor al enfocar */
+}
+
+/* Botón general de acción */
+.btn {
+  padding: 11px 27px;                          /* Relleno interno horizontal y vertical del botón */
+  color: #fdfdfd;                              /* Texto del botón en blanco */
+  background: #356b3f;                         /* Verde bosque principal para botones */
+  border: none;                                /* Sin borde adicional */
+  border-radius: 999px;                        /* Forma de pastilla completamente redondeada */
+  font-size: 0.98rem;                          /* Tamaño de letra ligeramente menor al estándar */
+  font-weight: 600;                            /* Peso de fuente medio‑alto para resaltar */
+  cursor: pointer;                             /* Cambia el cursor a mano al pasar por encima */
+  margin-top: 6px;                             /* Pequeño margen superior respecto al elemento anterior */
+  margin-bottom: 0;                            /* Sin margen inferior extra */
+  letter-spacing: 0.02em;                      /* Ligero espaciado entre letras para mejor legibilidad */
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s; /* Animaciones suaves al hover/click */
+}
+
+/* Estado hover y active del botón */
+.btn:hover {
+  background: #2f5d37;                         /* Oscurece el verde al pasar el ratón */
+  box-shadow: 0 3px 10px rgba(26, 61, 34, 0.25); /* Aumenta la sombra para dar efecto de elevación */
+}
+
+.btn:active {
+  transform: translateY(1px);                  /* “Hundimiento” ligero al hacer clic */
+  box-shadow: 0 1px 4px rgba(26, 61, 34, 0.25); /* Sombra más pequeña cuando el botón está presionado */
+}
+
+/* Bloque de resultados destacado */
+.result-group,
+#resultados.card {
+  margin-top: 20px;                            /* Separación superior respecto a lo anterior */
+  padding: 14px 12px;                          /* Relleno interno cómodo para los resultados */
+  border-radius: 10px;                         /* Bordes redondeados acordes al resto del diseño */
+  background: #ecf5ea;                         /* Verde claro que diferencia la zona de resultados */
+  color: #2f5d37;                              /* Color de texto ligeramente más oscuro para contraste */
+  border: 1px solid #c2d7c0;                   /* Borde sutil que enmarca el bloque de resultados */
+}
+
+/* Destaca textos en negrita dentro de los resultados */
+b {
+  color: #23452f;                              /* Color específico para textos en negrita (más oscuro) */
+}
+
+/* Texto informativo secundario */
+#msgPendientes {
+  color: #8a9a86;                              /* Gris verdoso tenue para mensajes secundarios */
+  font-size: 0.9rem;                           /* Tamaño de fuente ligeramente reducido */
+}
+
+/* Adaptación responsive para pantallas pequeñas (móviles) */
+@media (max-width: 600px) {                    /* Reglas aplicadas solo cuando el ancho es menor a 600px */
+  .container {
+    padding: 12px 10px;                        /* Reduce el padding interno para aprovechar el espacio */
+  }
+  h1 {
+    font-size: 1.4rem;                         /* Disminuye tamaño del título en móviles */
+  }
+  input[type="text"],
+  input[type="number"] {
+    max-width: 100%;                           /* Inputs ocupan todo el ancho disponible en pantallas pequeñas */
+  }
+  .card {
+    padding: 14px 9px;                         /* Reduce ligeramente el padding de las tarjetas */
+  }
+}

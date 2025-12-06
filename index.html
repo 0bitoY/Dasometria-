@@ -1,0 +1,81 @@
+<!DOCTYPE html> <!-- Declara que el documento usa HTML5 -->
+<html lang="es"> <!-- Raíz del documento, indica que el idioma principal es español -->
+<head> <!-- Cabecera con metadatos y recursos -->
+  <meta charset="UTF-8"> <!-- Codificación de caracteres en UTF-8 para admitir acentos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página sea responsive en móviles -->
+  <title>Calculadora de Volumen Real de Árbol</title> <!-- Título que aparece en la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css"> <!-- Enlaza el archivo de estilos CSS externo -->
+</head>
+<body> <!-- Cuerpo visible de la página -->
+  <div class="container"> <!-- Contenedor principal centrado y con estilo de tarjeta grande -->
+    <h1>Calculadora de Volumen Real de Árbol en Pie</h1> <!-- Título principal de la herramienta -->
+
+    <!-- Datos generales -->
+    <div id="inicioForm" class="card"> <!-- Tarjeta que agrupa los datos generales del árbol -->
+      <div class="form-group"> <!-- Grupo de formulario para el campo "Usuario" -->
+        <label for="usuario">Usuario:</label> <!-- Etiqueta asociada al input con id "usuario" -->
+        <input type="text" id="usuario" placeholder="Nombre del usuario"> <!-- Campo de texto para escribir el nombre del usuario -->
+      </div>
+
+      <div class="form-group"> <!-- Grupo de formulario para el nombre del árbol -->
+        <label for="nombreArbol">Nombre del árbol:</label> <!-- Etiqueta para el input "nombreArbol" -->
+        <input type="text" id="nombreArbol" placeholder="Ej: Cedro, Roble"> <!-- Campo de texto para nombrar el árbol -->
+      </div>
+
+      <div class="form-group"> <!-- Grupo de formulario para el DAP -->
+        <label for="dap">DAP (diámetro a 1,30 m) en cm:</label> <!-- Explica que se ingresa el DAP en centímetros -->
+        <input type="number" id="dap" placeholder="Ej: 30" step="0.1" min="0"> <!-- Input numérico para el DAP, permite decimales y no valores negativos -->
+      </div>
+
+      <div class="form-group"> <!-- Grupo de formulario para la altura total -->
+        <label for="alturaTotal">Altura total a medir (m):</label> <!-- Indica que se ingresa la longitud del fuste a evaluar en metros -->
+        <input type="number" id="alturaTotal" placeholder="Ej: 12" step="0.01" min="0"> <!-- Input numérico para altura total, con decimales -->
+      </div>
+
+      <div class="form-group"> <!-- Grupo de formulario para la distancia entre medidas -->
+        <label for="distanciaMedida">Distancia entre medidas (cm):</label> <!-- Indica el intervalo fijo entre secciones de medición -->
+        <input type="number" id="distanciaMedida" placeholder="Ej: 50" step="0.1" min="1"> <!-- Input numérico para la distancia en centímetros -->
+      </div>
+
+      <button class="btn" onclick="generarMedidas()">Generar posiciones de medición</button> <!-- Botón que llama a generarMedidas() para crear los inputs de diámetro -->
+    </div>
+
+    <!-- Medidas dinámicas (PRIMERO) -->
+    <form id="medidasForm" class="card" style="margin-top: 18px;"> <!-- Tarjeta vacía donde JS insertará los bloques de medidas -->
+      <!-- El JS generará aquí los campos de cada medida --> <!-- Comentario recordando que el contenido se crea dinámicamente -->
+    </form>
+
+    <!-- Selector de fórmula / volumen comercial (DESPUÉS DE LAS MEDIDAS) -->
+    <div class="card" id="metodoSeleccion" style="display:none; margin-top: 18px;"> <!-- Tarjeta para elegir el método de cubicación; inicialmente oculta -->
+      <div class="form-group"> <!-- Grupo para el selector de método -->
+        <label for="metodoFormula">Selecciona la fórmula para calcular el volumen:</label> <!-- Explica al usuario qué está seleccionando -->
+        <select id="metodoFormula"> <!-- Lista desplegable con los métodos disponibles -->
+          <option value="huber">Huber (usa solo central)</option> <!-- Opción para método de Huber: utiliza la sección central -->
+          <option value="smalian">Smalian (usa solo extremos)</option> <!-- Opción para método de Smalian: usa secciones inicial y final -->
+          <option value="newton">Newton (usa extremos y central)</option> <!-- Opción para método de Newton: combina inicial, central y final -->
+        </select>
+      </div>
+    </div>
+
+    <!-- Botones de cálculo y guardado -->
+    <button class="btn" id="calcularBtn" style="margin-top:18px; display:none;" onclick="calcularVolumenMedidas()">
+      Calcular Volumen Real <!-- Texto del botón que dispara el cálculo de volúmenes y factor de forma -->
+    </button>
+
+    <button class="btn" id="btnGuardarLocal" style="margin-top:12px;" onclick="guardarLocal()">
+      Guardar localmente <!-- Botón que guarda el árbol actual en localStorage sin subirlo aún a Sheets -->
+    </button>
+
+    <button class="btn" id="btnSincronizar" style="margin-top:12px; display:none;" onclick="sincronizarSheets()">
+      Sincronizar <!-- Botón que envía todos los árboles pendientes al WebApp/Google Sheets -->
+    </button>
+
+    <div id="msgPendientes" style="color:orange;margin-top:8px;"></div> <!-- Zona de texto donde se muestra cuántos árboles faltan por sincronizar -->
+
+    <!-- Resultados + lista de pendientes -->
+    <div class="card" id="resultados" style="margin-top:18px;"></div> <!-- Tarjeta donde se muestran los resultados de volumen y, debajo, la lista de pendientes -->
+  </div>
+
+  <script src="javascript.js"></script> <!-- Enlaza el archivo JavaScript que contiene toda la lógica de la app -->
+</body>
+</html>
